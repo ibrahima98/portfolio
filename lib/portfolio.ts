@@ -78,6 +78,8 @@ export type Application = {
   resume: string;
   points: string[];
   stack: string[];
+  /** API et services externes consommés par l'application. */
+  api: string[];
   liens: { label: string; href?: string }[];
 };
 
@@ -86,7 +88,7 @@ export const freelance = {
   periode: "2024 – aujourd'hui",
   lieu: "Dakar",
   resume:
-    "Conception et développement d'applications mobiles de bout en bout, de la maquette à la publication sur les stores.",
+    "Conception et développement d'applications mobiles de bout en bout, jusqu'à la publication sur les stores.",
 };
 
 export const applications: Application[] = [
@@ -95,11 +97,13 @@ export const applications: Application[] = [
     icone: "/images/sakho-group-icon.webp",
     resume: "Application d'information et de contenus religieux.",
     points: [
-      "Horaires de prière géolocalisés avec notifications, Coran audio disponible hors ligne, livres PDF, vidéos YouTube et tasbih.",
-      "Actualités regroupées de plusieurs sites partenaires, synchronisées par une API TypeScript sur Vercel avec PostgreSQL (Neon) et cache CDN.",
-      "Fonctionnement hors ligne (SQLite) et sécurité selon les recommandations OWASP / MASVS.",
+      "Coran complet (texte arabe, traduction française) importé depuis les API AlQuran Cloud et Quran.com, avec récitation audio QuranicAudio synchronisée verset par verset et téléchargeable pour l'écoute hors ligne.",
+      "Horaires de prière calculés à partir de la position GPS, avec notifications à l'heure de chaque prière.",
+      "Actualités de sites partenaires (API REST WordPress et flux RSS) et vidéos des chaînes YouTube, agrégées par mon API TypeScript sur Vercel avec PostgreSQL (Neon) et cache CDN.",
+      "Livres PDF, tasbih, fonctionnement hors ligne (SQLite) et sécurité selon les recommandations OWASP / MASVS.",
     ],
     stack: ["React Native", "Expo", "TypeScript", "SQLite", "Vercel", "PostgreSQL"],
+    api: ["AlQuran Cloud", "Quran.com", "QuranicAudio", "WordPress REST", "RSS", "YouTube"],
     liens: [
       { label: "App Store", href: "https://apps.apple.com/app/id6841694885" },
       { label: "Google Play — bientôt" },
@@ -110,11 +114,13 @@ export const applications: Application[] = [
     icone: "/images/attaqwa-logo.webp",
     resume: "Application d'apprentissage de la prière.",
     points: [
-      "Apprentissage de la prière et de ses erreurs courantes, quiz et horaires de prière.",
-      "Version premium avec paiement mobile intégré (PayDunya).",
-      "Publiée sur iOS et Android.",
+      "Apprentissage de la prière et de ses erreurs courantes, avec quiz.",
+      "Horaires de prière récupérés depuis l'API Aladhan selon la localisation, avec notifications.",
+      "Comptes utilisateurs et contenus gérés avec Firebase (Authentication, Firestore), espace d'administration.",
+      "Version premium avec paiement mobile intégré via l'API PayDunya. Publiée sur iOS et Android.",
     ],
-    stack: ["React Native", "Expo", "TypeScript", "Firebase", "PayDunya"],
+    stack: ["React Native", "Expo", "TypeScript", "Firebase"],
+    api: ["Aladhan", "PayDunya", "Firebase Auth", "Firestore"],
     liens: [
       {
         label: "Google Play",

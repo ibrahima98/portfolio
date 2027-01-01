@@ -197,7 +197,7 @@ export default function Home() {
       <Section
         id="applications"
         titre="Applications publiées"
-        intro="Applications mobiles conçues et développées de bout en bout, de la maquette à la publication sur les stores."
+        intro="Applications mobiles développées de bout en bout, de l'intégration d'API existantes à la publication sur les stores."
         className="border-y bg-card"
       >
         <div className="grid gap-6 md:grid-cols-2">
@@ -219,8 +219,12 @@ export default function Home() {
               <div className="mt-5 flex-1">
                 <Points items={app.points} />
               </div>
-              <div className="mt-5">
+              <div className="mt-5 space-y-3">
                 <Tags items={app.stack} label={`Technologies — ${app.nom}`} />
+                <p className="text-sm">
+                  <span className="font-semibold">API consommées : </span>
+                  <span className="text-muted-foreground">{app.api.join(" · ")}</span>
+                </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 {app.liens.map((lien) =>
