@@ -1,3 +1,4 @@
+import { BonneAnnee } from "@/components/bonne-annee";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SITE_URL, profil } from "@/lib/portfolio";
 import type { Metadata, Viewport } from "next";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <BonneAnnee />
         </ThemeProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

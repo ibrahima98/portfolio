@@ -63,3 +63,50 @@
     }
   }
 }
+
+/* Animation de vœux (components/bonne-annee.tsx) */
+@keyframes chute-petale {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--derive), 110vh, 0) rotate(540deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes voeux {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.petale {
+  animation-name: chute-petale;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.voeux {
+  animation: voeux 4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voeux {
+    animation: none !important;
+  }
+}
