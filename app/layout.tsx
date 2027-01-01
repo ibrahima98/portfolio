@@ -1,72 +1,83 @@
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_URL, profil } from "@/lib/portfolio";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { Toaster } from "sonner";
 import Navigation from "../components/Navigation";
 import Footer from "../components/footer";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const description =
+  "Ibrahima LY, développeur full stack Java / Spring Boot / Angular chez Atos Sénégal et développeur mobile React Native (applications publiées sur l'App Store et Google Play). Rufisque, Sénégal.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: `${profil.nom} — Développeur Full Stack & Mobile`,
+  description,
+  authors: [{ name: profil.nom, url: SITE_URL }],
+  keywords: [
+    "Ibrahima LY",
+    "développeur full stack",
+    "Spring Boot",
+    "Angular",
+    "React Native",
+    "Atos Sénégal",
+    "Dakar",
+    "Sénégal",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${profil.nom} — Développeur Full Stack & Mobile`,
+    description,
+    url: SITE_URL,
+    siteName: profil.nom,
+    locale: "fr_FR",
+    type: "profile",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e131b" },
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profil.nom,
+  url: SITE_URL,
+  image: `${SITE_URL}${profil.photo}`,
+  jobTitle: "Développeur Full Stack",
+  worksFor: { "@type": "Organization", name: "Atos Sénégal" },
+  email: `mailto:${profil.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Rufisque", addressCountry: "SN" },
+  sameAs: [profil.linkedin, profil.github],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Développeur Full Stack & Data Scientist basé à Dakar" />
-        <meta name="keywords" content="LY Ibrahima, portfolio, Full Stack, Data Scientist, Dakar" />
-        <meta name="author" content="LY Ibrahima" />
-        <meta name="robots" content="index, follow" />
-        <meta name="google-site-verification" content="your-google-site-verification-code" />
-        <meta name="msvalidate.01" content="your-msvalidate-01-code" />
-        <meta name="yandex-verification" content="your-yandex-verification-code" />
-        <meta name="alexaVerifyID" content="your-alexa-verify-id" />
-        <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="icon" href="/favicon-16x16.png" sizes="16x16" />
-        <link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
-        <link rel="icon" href="/favicon-180x180.png" sizes="180x180" />
-        <link rel="icon" href="/favicon-192x192.png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
-        <meta name="theme-color" content="#ffffff" />
-        <title>LY Ibrahima - Portfolio</title>
-      </head>
       <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
+          Aller au contenu
+        </a>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <Navigation />
-          <main className="pt-14">
+          <main id="contenu" className="pt-16">
             {children}
           </main>
           <Footer />
         </ThemeProvider>
-        <Toaster position="top-center" richColors />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );
-}
-
-export const metadata = {
-  metadataBase: new URL('https://portfolio-ibrahimaly.vercel.app'),
-  title: 'LY Ibrahima - Portfolio',
-  description: 'Développeur Full Stack & Data Scientist basé à Dakar',
-  openGraph: {
-    title: 'LY Ibrahima - Portfolio',
-    description: 'Développeur Full Stack & Data Scientist',
-    url: 'https://portfolio-ibrahimaly.vercel.app',
-    siteName: 'Portfolio LY Ibrahima',
-    locale: 'fr_FR',
-    type: 'website',
-  },
 }
